@@ -1,6 +1,4 @@
 using System.Drawing;
-_aktarButonu.Click += (_, _) => ExportCurrentNote(); _aramaKutusu.TextChanged += (_, _) => FilterNotes();
-
 namespace YMH219.NotepadApp;
 
 public sealed class MainForm : Form
@@ -130,6 +128,7 @@ public sealed class MainForm : Form
         _kaydetButonu.Click += (_, _) => SaveCurrentNote();
         _silButonu.Click += (_, _) => DeleteCurrentNote();
         _aktarButonu.Click += (_, _) => ExportCurrentNote();
+        _aramaKutusu.TextChanged += (_, _) => FilterNotes();
     }
 
     private void BuildSidebar(Panel sidebar)
@@ -219,7 +218,14 @@ public sealed class MainForm : Form
         _ekranYukleniyor = true;
         _notListesi.BeginUpdate();
         _notListesi.Items.Clear();
-        foreach (var not in _notlar.OrderByDescending(n => n.DuzenlenmeTarihi))
+        var arama = _aramaKutusu.Text.Trim();
+        var eslesenler = _notlar.Where(not =>
+                string.IsNullOrEmpty(arama) ||
+                not.Baslik.Contains(arama, StringComparison.CurrentCultureIgnoreCase) ||
+                not.Icerik.Contains(arama, StringComparison.CurrentCultureIgnoreCase))
+            .OrderByDescending(not => not.DuzenlenmeTarihi)
+            .ToList();
+        foreach (var not in eslesenler)
         {
             _notListesi.Items.Add(not);
             if (not.Id == selectedId)
@@ -230,7 +236,7 @@ public sealed class MainForm : Form
 
         _notListesi.EndUpdate();
         _ekranYukleniyor = false;
-        if (selectedId is null)
+        if (_notListesi.SelectedItem is null)
         {
             ClearEditor();
         }
@@ -238,6 +244,16 @@ public sealed class MainForm : Form
         {
             ShowSelectedNote();
         }
+    }
+
+    private void FilterNotes()
+    {
+        var selectedId = (_notListesi.SelectedItem as Not)?.Id;
+        RefreshNoteList(selectedId);
+        var count = _notListesi.Items.Count;
+        _durumEtiketi.Text = string.IsNullOrWhiteSpace(_aramaKutusu.Text)
+            ? $"{count} not listeleniyor."
+            : $"Arama sonucu: {count} not.";
     }
 
     private void ShowSelectedNote()
