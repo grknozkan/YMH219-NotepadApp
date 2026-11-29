@@ -17,7 +17,7 @@ public sealed class NotDeposu
 
     public NotDeposu(string? dosyaYolu = null)
     {
-        DosyaYolu = dosyaYolu ?? Path.Combine(
+        DosyaYolu = dosyaYolu ?? Environment.GetEnvironmentVariable("YMH219_NOTES_PATH") ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "YMH219-NotepadApp",
             "notes.json");
