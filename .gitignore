@@ -1,0 +1,19 @@
+## Build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+## Local app data and temporary exports
+notes.json
+*.tmp
+
+## Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+## Keep README screenshots under version control
+!screenshots/
