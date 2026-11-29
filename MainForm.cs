@@ -321,6 +321,9 @@ public sealed class MainForm : Form
             return;
         }
 
+        var oncekiBaslik = not.Baslik;
+        var oncekiIcerik = not.Icerik;
+        var oncekiTarih = not.DuzenlenmeTarihi;
         not.Baslik = baslik;
         not.Icerik = _icerikKutusu.Text;
         not.DuzenlenmeTarihi = DateTimeOffset.Now;
@@ -328,6 +331,12 @@ public sealed class MainForm : Form
         {
             RefreshNoteList(not.Id);
             _durumEtiketi.Text = "Not kaydedildi.";
+        }
+        else
+        {
+            not.Baslik = oncekiBaslik;
+            not.Icerik = oncekiIcerik;
+            not.DuzenlenmeTarihi = oncekiTarih;
         }
     }
 
@@ -344,11 +353,16 @@ public sealed class MainForm : Form
             return;
         }
 
+        var oncekiSira = _notlar.IndexOf(not);
         _notlar.Remove(not);
         if (TrySaveAll())
         {
             RefreshNoteList();
             _durumEtiketi.Text = "Not silindi.";
+        }
+        else if (oncekiSira >= 0)
+        {
+            _notlar.Insert(Math.Min(oncekiSira, _notlar.Count), not);
         }
     }
 
