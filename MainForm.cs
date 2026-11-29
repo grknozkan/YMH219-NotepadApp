@@ -197,7 +197,8 @@ public sealed class MainForm : Form
         try
         {
             _notlar.AddRange(_depo.Yukle());
-            RefreshNoteList();
+            var sonNot = _notlar.OrderByDescending(not => not.DuzenlenmeTarihi).FirstOrDefault();
+            RefreshNoteList(sonNot?.Id);
             _durumEtiketi.Text = _notlar.Count == 0 ? "Henüz not yok. Yeni bir not oluştur." : $"{_notlar.Count} not yüklendi.";
         }
         catch (JsonException)
