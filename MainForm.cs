@@ -251,8 +251,16 @@ public sealed class MainForm : Form
 
     private void FilterNotes()
     {
-        var selectedId = (_notListesi.SelectedItem as Not)?.Id;
+        var selected = _notListesi.SelectedItem as Not;
+        var selectedId = selected?.Id;
+        var taslakBaslik = _baslikKutusu.Text;
+        var taslakIcerik = _icerikKutusu.Text;
         RefreshNoteList(selectedId);
+        if (selectedId is not null && _notListesi.SelectedItem is Not seciliNot && seciliNot.Id == selectedId)
+        {
+            _baslikKutusu.Text = taslakBaslik;
+            _icerikKutusu.Text = taslakIcerik;
+        }
         var count = _notListesi.Items.Count;
         _durumEtiketi.Text = string.IsNullOrWhiteSpace(_aramaKutusu.Text)
             ? $"{count} not listeleniyor."
