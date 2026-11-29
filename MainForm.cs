@@ -1,4 +1,6 @@
 using System.Drawing;
+using System.Text.Json;
+
 namespace YMH219.NotepadApp;
 
 public sealed class MainForm : Form
