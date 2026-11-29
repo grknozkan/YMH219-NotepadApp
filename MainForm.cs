@@ -1,5 +1,5 @@
 using System.Drawing;
-using System.Text.Json;
+_aktarButonu.Click += (_, _) => ExportCurrentNote(); _aramaKutusu.TextChanged += (_, _) => FilterNotes();
 
 namespace YMH219.NotepadApp;
 
